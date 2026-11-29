@@ -1,11 +1,11 @@
 ﻿ruleset:
   name: trendmicro_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: in
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][event][original]"
+        operands: "[Attachment][0][Content][event][original]"
       - operator: constant
         operands: "GMT"
   rules:

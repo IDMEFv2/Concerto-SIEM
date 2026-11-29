@@ -14,7 +14,7 @@ def fill(event, idmef_cls, ecs_cls)
     begin
       unless event.get("#{idmef_cls}#{idmef_attr}")
         v = ecs_attr.gsub(/%{[^}]+}/) { |s|
-          r = event.get("[Attachment][RawLog][Content][#{ecs_cls}]#{s[2..-2]}")
+          r = event.get("[Attachment][0][Content][#{ecs_cls}]#{s[2..-2]}")
           if r.kind_of?(Array)
             r = r[0]
           end
@@ -34,7 +34,7 @@ def fill(event, idmef_cls, ecs_cls)
 end
 
 def filter(event)
-  unless event.get('[Attachment][RawLog][Content]')
+  unless event.get('[Attachment][0][Content]')
     return [event]
   end
 

@@ -1,19 +1,19 @@
 ﻿ruleset:
   name: virus_found_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: or
     operands:
       - operator: in
         operands:
           - operator: variable
-            operands: "[Attachment][RawLog][Content][message]"
+            operands: "[Attachment][0][Content][message]"
           - operator: constant
             operands: "FOUND"
       - operator: in
         operands:
           - operator: variable
-            operands: "[Attachment][RawLog][Content][message]"
+            operands: "[Attachment][0][Content][message]"
           - operator: constant
             operands: "virus"
   rules:

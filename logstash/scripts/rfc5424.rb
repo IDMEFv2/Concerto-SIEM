@@ -3,9 +3,9 @@
 # Extract STRUCTURED-DATA from logs using the format defined in RFC 5424.
 
 def register(params, logobj=nil)
-  @message = params['message'] || '[Attachment][RawLog][Content][message]'
+  @message = params['message'] || '[Attachment][0][Content][message]'
   @source = params['source'] || '[SD]'
-  @target = params['target'] || '[Attachment][RawLog][Content][log][syslog]'
+  @target = params['target'] || '[Attachment][0][Content][log][syslog]'
   @prefix = params['prefix'] || 'SD_'
   @escapable = '"\\]'
   @logger = logobj || logger

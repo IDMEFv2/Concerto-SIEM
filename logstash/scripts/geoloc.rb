@@ -142,12 +142,12 @@ def filter(event)
   # try to enrich the location based on the geo-coordinates.
   if event.get('[@metadata][kafka][key]') != 'IDMEFv2'
     @ecs.each do |cls|
-      entry = event.get("[Attachment][RawLog][Content]#{cls}[geo]")
+      entry = event.get("[Attachment][0][Content]#{cls}[geo]")
       if entry.nil?
         next
       end
 
-      enrich_geoloc(event, entry, "[Attachment][RawLog][Content]#{cls}[geo]", 'location', 'name')
+      enrich_geoloc(event, entry, "[Attachment][0][Content]#{cls}[geo]", 'location', 'name')
     end
   end
 

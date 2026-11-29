@@ -43,7 +43,7 @@ def register(params)
 end
 
 def filter(event)
-  ruleid = event.get('[Attachment][RawLog][Content][rule][id]').to_s.strip
+  ruleid = event.get('[Attachment][0][Content][rule][id]').to_s.strip
   if ruleid.empty?
     return [event]
   end

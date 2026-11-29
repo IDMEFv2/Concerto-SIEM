@@ -1,24 +1,24 @@
 ﻿ruleset:
   name: vmware_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: in
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][message]"
+        operands: "[Attachment][0][Content][message]"
       - operator: constant
         operands: "ha-eventmgr"
   rules:
     - id: "175000100"
-      pattern: "User %{USER:[Attachment][RawLog][Content][user][name]}@%{IPORHOST:[Attachment][RawLog][Content][source][address]} logged in"
+      pattern: "User %{USER:[Attachment][0][Content][user][name]}@%{IPORHOST:[Attachment][0][Content][source][address]} logged in"
       samples:
         - "Mar  6 13:18:03 esx Hostd: [699FDB90 info 'ha-eventmgr' opID=C21902B5-00000003] Event 1723 : User root@172.25.251.224 logged in as VMware VI Client/4.0.0"
     - id: "175000101"
-      pattern: "Cannot login %{USER:[Attachment][RawLog][Content][user][name]}@%{IPORHOST:[Attachment][RawLog][Content][source][address]}"
+      pattern: "Cannot login %{USER:[Attachment][0][Content][user][name]}@%{IPORHOST:[Attachment][0][Content][source][address]}"
       samples:
         - "Mar  6 13:19:32 esx Hostd: [695C2B90 info 'ha-eventmgr' opID=D7206888-00000003] Event 1727 : Cannot login jdupont@172.25.251.224"
     - id: "175000102"
-      pattern: "User %{USER:[Attachment][RawLog][Content][user][name]}@%{IPORHOST:[Attachment][RawLog][Content][source][address]} logged out"
+      pattern: "User %{USER:[Attachment][0][Content][user][name]}@%{IPORHOST:[Attachment][0][Content][source][address]} logged out"
     - id: "175000200"
       pattern: "Host is rebooting"
     - id: "175000201"

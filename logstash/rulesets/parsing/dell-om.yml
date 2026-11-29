@@ -1,11 +1,11 @@
 ﻿ruleset:
   name: server_administrator_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: in
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][message]"
+        operands: "[Attachment][0][Content][message]"
       - operator: constant
         operands: "server administrator"
   rules:

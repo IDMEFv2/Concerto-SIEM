@@ -159,10 +159,12 @@ def filter(event)
     end
   end
 
-  attach = event.get('[Attachment][CTI][Content]')
+  attachments = event.get('Attachment')
+  cti_item = attachments.is_a?(Array) ? attachments.find { |a| a.is_a?(Hash) && a['Name'] == 'CTI' } : nil
+  attach = cti_item ? cti_item['Content'] : nil
   unless attach.nil?
     @checks.each do |type, key|
-      logger.debug("Processing CTI for [Attachment][CTI][Content][#{key}]")
+      logger.debug("Processing CTI for [Attachment][*][CTI][Content][#{key}]")
       lock_for_read do
         if @cti[type].nil?
           next
@@ -180,7 +182,15 @@ def filter(event)
 
         unless ti.empty?
           ti.merge(old_ti)
-          event.set("[Attachment][CTI][Content][#{key}][#{value}]", ti.to_a)
+          content = cti_item['Content'].is_a?(String) ? JSON.parse(cti_item['Content']) : (cti_item['Content'] || {})
+          content[key] ||= {}
+          content[key][value] = ti.to_a
+
+          serialized = JSON.generate(content)
+          cti_item['Content'] = serialized
+          cti_item['Size']    = serialized.bytesize
+
+          event.set('Attachment', attachments)
         end
       end
     end

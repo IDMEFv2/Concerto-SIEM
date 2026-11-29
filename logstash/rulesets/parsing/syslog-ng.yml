@@ -1,11 +1,11 @@
 ﻿ruleset:
   name: syslog_ng_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: equal
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][process][name]"
+        operands: "[Attachment][0][Content][process][name]"
       - operator: constant
         operands: "syslog-ng"
   rules:
@@ -22,6 +22,6 @@
     - id: "23004"
       pattern: "STATS: dropped ([0-9]\\d*)"
     - id: "23005"
-      pattern: "Error connecting to remote host \\w+\\(%{IP:[Attachment][RawLog][Content][destination][address]}:%{POSINT:[Attachment][RawLog][Content][destination][port]:int}\\), (.+)"
+      pattern: "Error connecting to remote host \\w+\\(%{IP:[Attachment][0][Content][destination][address]}:%{POSINT:[Attachment][0][Content][destination][port]:int}\\), (.+)"
     - id: "23006"
-      pattern: "Connection broken to \\w+\\(%{IP:[Attachment][RawLog][Content][destination][address]}:%{POSINT:[Attachment][RawLog][Content][destination][port]:int}\\), reopening in \\d+ seconds"
+      pattern: "Connection broken to \\w+\\(%{IP:[Attachment][0][Content][destination][address]}:%{POSINT:[Attachment][0][Content][destination][port]:int}\\), reopening in \\d+ seconds"

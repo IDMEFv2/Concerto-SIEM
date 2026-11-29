@@ -19,12 +19,12 @@ PARSING
 rfc5424.rb
     Parses STRUCTURED-DATA from RFC 5424 syslog messages and removes
     the UTF-8 BOM. Extracted fields are stored under
-    [Attachment][RawLog][Content][log][syslog].
+    [Attachment][0][Content][log][syslog].
     Params: source, target, prefix
 
 extraction.rb
     Scans a text field for IPs, emails, and URIs. Matches are stored
-    under [Attachment][EXTDATA] for downstream CTI enrichment.
+    under [Attachment][1] for downstream CTI enrichment.
     Params: source
 
 ENRICHMENT

@@ -1,11 +1,11 @@
 ﻿ruleset:
   name: preludecorrelator_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: in
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][process][name]"
+        operands: "[Attachment][0][Content][process][name]"
       - operator: constant
         operands: "preludecorrelator.main"
   rules:

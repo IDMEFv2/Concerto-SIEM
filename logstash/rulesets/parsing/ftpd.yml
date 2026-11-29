@@ -1,15 +1,15 @@
 ﻿ruleset:
   name: ftpd_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: in
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][process][name]"
+        operands: "[Attachment][0][Content][process][name]"
       - operator: constant
         operands: "ftpd"
   rules:
     - id: "2300"
-      pattern: "ANONYMOUS FTP LOGIN FROM ([\\w\\-\\.]+) \\[%{IP:[Attachment][RawLog][Content][source][address]}\\], %{NOTSPACE:[Attachment][RawLog][Content][user][name]}"
+      pattern: "ANONYMOUS FTP LOGIN FROM ([\\w\\-\\.]+) \\[%{IP:[Attachment][0][Content][source][address]}\\], %{NOTSPACE:[Attachment][0][Content][user][name]}"
     - id: "2301"
-      pattern: "FTP LOGIN FAILED \\((.+)\\) for ([\\w\\-\\.]+) \\[%{IP:[Attachment][RawLog][Content][source][address]}\\], %{NOTSPACE:[Attachment][RawLog][Content][user][name]}"
+      pattern: "FTP LOGIN FAILED \\((.+)\\) for ([\\w\\-\\.]+) \\[%{IP:[Attachment][0][Content][source][address]}\\], %{NOTSPACE:[Attachment][0][Content][user][name]}"

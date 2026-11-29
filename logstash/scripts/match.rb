@@ -133,11 +133,11 @@ def filter(event)
     filter = @groks[name]
     filter.filter(event)
     if (event.get('tags') || @dummy).include?('last')
-      event.set('[Attachment][RawLog][Content][rule][ruleset]', name)
+      event.set('[Attachment][0][Content][rule][ruleset]', name)
 
       ruleid = (event.get('[@metadata][ruleid]') || @dummy).first[0]
       if ruleid
-        event.set('[Attachment][RawLog][Content][rule][id]', ruleid)
+        event.set('[Attachment][0][Content][rule][id]', ruleid)
 
         rule = ruleset['rules'][ruleid]
         if rule.nil?
@@ -150,14 +150,14 @@ def filter(event)
         next if rule.nil?
         @fields.each do |field|
           v = rule[field]
-          event.set("[Attachment][RawLog][Content][rule][#{field}]", v) if v
+          event.set("[Attachment][0][Content][rule][#{field}]", v) if v
         end
 
         refs = Array(event.get('Ref'))
         refs.push("urn:rule:#{ruleid}")
         v = rule['outcome']
         if v
-          event.set("[Attachment][RawLog][Content][event][outcome]", v)
+          event.set("[Attachment][0][Content][event][outcome]", v)
           refs.push("urn:outcome:#{v}")
         end
         event.set('Ref', refs)

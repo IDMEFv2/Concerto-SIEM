@@ -1,11 +1,11 @@
 ﻿ruleset:
   name: intrushield_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: equal
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][process][name]"
+        operands: "[Attachment][0][Content][process][name]"
       - operator: constant
         operands: "SyslogFaultForwarder"
   rules:

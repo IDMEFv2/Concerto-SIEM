@@ -46,10 +46,17 @@ def filter(event)
   end
 
   unless extdata.empty?
-    event.set('[Attachment][EXTDATA]', {
+    json_extdata = JSON.generate(extdata)
+    attachments = event.get('Attachment')
+
+    attachments << {
+      'Name'        => 'EXTDATA',
       'ContentType' => 'application/json',
-      'Content'     => extdata
-    })
+      'Content'     => json_extdata,
+      'Size'        => json_extdata.bytesize
+    }
+
+    event.set('Attachment', attachments)
   end
 
   return [event]

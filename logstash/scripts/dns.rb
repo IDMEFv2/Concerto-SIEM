@@ -56,7 +56,7 @@ def filter(event)
   # try to enrich the hostname/IP address of various ECS classes.
   if event.get('[@metadata][kafka][key]') != 'IDMEFv2'
     @ecs.each do |cls|
-      ip = event.get("[Attachment][RawLog][Content]#{cls}[ip]")
+      ip = event.get("[Attachment][0][Content]#{cls}[ip]")
       if ip.kind_of?(Array)
         # Convert to a set then back to an array
         case (ip|[]).length
@@ -68,14 +68,14 @@ def filter(event)
           next
         end
       end
-      hostname = event.get("[Attachment][RawLog][Content]#{cls}[hostname]")
+      hostname = event.get("[Attachment][0][Content]#{cls}[hostname]")
 
       if hostname.nil? and !ip.nil?
         logger.debug("DNS: Attempting IP address to hostname resolution for '#{ip}'")
-        reverse(event, ip, "[Attachment][RawLog][Content]#{cls}[hostname]")
+        reverse(event, ip, "[Attachment][0][Content]#{cls}[hostname]")
       elsif ip.nil? and !hostname.nil?
         logger.debug("DNS: Attempting hostname to IP address resolution for '#{hostname}'")
-        resolve(event, hostname, "[Attachment][RawLog][Content]#{cls}[ip]")
+        resolve(event, hostname, "[Attachment][0][Content]#{cls}[ip]")
       end
     end
   end

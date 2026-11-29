@@ -417,12 +417,23 @@
             }
           },
           "GeoLocation": {
-            "type": "geo_point"
+            "type": "text",
+            "norms": false,
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "norms": false
+              }
+            }
           },
           "UnLocation": {
             "type": "keyword",
-            "norms": false,
             "fields": {
+              "text": {
+                "type": "text",
+                "norms": false,
+                "analyzer": "simple"
+              },
               "country": {
                 "type": "keyword",
                 "normalizer": "unlocode_normalizer",
@@ -537,12 +548,23 @@
             }
           },
           "GeoLocation": {
-            "type": "geo_point"
+            "type": "text",
+            "norms": false,
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "norms": false
+              }
+            }
           },
           "UnLocation": {
             "type": "keyword",
-            "norms": false,
             "fields": {
+              "text": {
+                "type": "text",
+                "norms": false,
+                "analyzer": "simple"
+              },
               "country": {
                 "type": "keyword",
                 "normalizer": "unlocode_normalizer",
@@ -690,12 +712,23 @@
             "type": "integer"
           },
           "GeoLocation": {
-            "type": "geo_point"
+            "type": "text",
+            "norms": false,
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "norms": false
+              }
+            }
           },
           "UnLocation": {
             "type": "keyword",
-            "norms": false,
             "fields": {
+              "text": {
+                "type": "text",
+                "norms": false,
+                "analyzer": "simple"
+              },
               "country": {
                 "type": "keyword",
                 "normalizer": "unlocode_normalizer",
@@ -853,12 +886,23 @@
             }
           },
           "GeoLocation": {
-            "type": "geo_point"
+            "type": "text",
+            "norms": false,
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "norms": false
+              }
+            }
           },
           "UnLocation": {
             "type": "keyword",
-            "norms": false,
             "fields": {
+              "text": {
+                "type": "text",
+                "norms": false,
+                "analyzer": "simple"
+              },
               "country": {
                 "type": "keyword",
                 "normalizer": "unlocode_normalizer",

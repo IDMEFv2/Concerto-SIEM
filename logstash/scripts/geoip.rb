@@ -228,14 +228,14 @@ def filter(event)
     unloc_attr = 'UNlocation'
 
     @ecs.each do |cls|
-      entry = event.get("[Attachment][RawLog][Content]#{cls}")
+      entry = event.get("[Attachment][0][Content]#{cls}")
       if entry.nil?
         next
       end
 
       geo = entry.fetch('geo', {})
       if enrich_geoip(geo, entry['ip'], loc_attr, geoloc_attr, unloc_attr, true)
-        event.set("[Attachment][RawLog][Content]#{cls}[geo]", geo)
+        event.set("[Attachment][0][Content]#{cls}[geo]", geo)
       end
     end
   end

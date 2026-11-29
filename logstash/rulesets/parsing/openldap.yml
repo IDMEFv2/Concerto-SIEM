@@ -1,11 +1,11 @@
 ﻿ruleset:
   name: openldap_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: equal
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][process][name]"
+        operands: "[Attachment][0][Content][process][name]"
       - operator: constant
         operands: "slapd"
   rules:
@@ -18,4 +18,4 @@
       samples:
         - "Mar 29 12:56:06 duke slapd[8788]: slapd stopped"
     - id: "23103"
-      pattern: "conn=%{INT:connection_id} fd=%{INT:fd_number} ACCEPT from IP=%{IP:[Attachment][RawLog][Content][source][address]}:(%{POSINT:[Attachment][RawLog][Content][source][port]:int}) \\(IP=%{IP:[Attachment][RawLog][Content][destination][address]}:(%{POSINT:[Attachment][RawLog][Content][destination][port]})\\)"
+      pattern: "conn=%{INT:connection_id} fd=%{INT:fd_number} ACCEPT from IP=%{IP:[Attachment][0][Content][source][address]}:(%{POSINT:[Attachment][0][Content][source][port]:int}) \\(IP=%{IP:[Attachment][0][Content][destination][address]}:(%{POSINT:[Attachment][0][Content][destination][port]})\\)"

@@ -1,19 +1,19 @@
 ﻿ruleset:
   name: tripwire_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: or
     operands:
       - operator: in
         operands:
           - operator: variable
-            operands: "[Attachment][RawLog][Content][process][name]"
+            operands: "[Attachment][0][Content][process][name]"
           - operator: constant
             operands: "Tripwire"
       - operator: in
         operands:
           - operator: variable
-            operands: "[Attachment][RawLog][Content][process][name]"
+            operands: "[Attachment][0][Content][process][name]"
           - operator: constant
             operands: "tripwire"
   rules:

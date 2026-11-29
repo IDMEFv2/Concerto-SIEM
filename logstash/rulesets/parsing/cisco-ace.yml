@@ -1,11 +1,11 @@
 ﻿ruleset:
   name: ace_event_parsing
-  field: "[Attachment][RawLog][Content][event][original]"
+  field: "[Attachment][0][Content][event][original]"
   predicate:
     operator: in
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][event][code]"
+        operands: "[Attachment][0][Content][event][code]"
       - operator: constant
         operands: "ACE-"
   rules:
@@ -58,7 +58,7 @@
     - id: "5122"
       pattern: "-4000(\\d+): IDS:(\\d+)"
     - id: "5123"
-      pattern: "-405001: Received ARP (\\S+) collision from %{IP:[Attachment][RawLog][Content][source][address]}"
+      pattern: "-405001: Received ARP (\\S+) collision from %{IP:[Attachment][0][Content][source][address]}"
     - id: "5124"
       pattern: "-410001"
     - id: "5125"

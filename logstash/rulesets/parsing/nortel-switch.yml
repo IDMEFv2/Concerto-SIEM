@@ -1,19 +1,19 @@
 ﻿ruleset:
   name: nortel_switch_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: or
     operands:
       - operator: in
         operands:
           - operator: variable
-            operands: "[Attachment][RawLog][Content][message]"
+            operands: "[Attachment][0][Content][message]"
           - operator: constant
             operands: "MLT"
       - operator: in
         operands:
           - operator: variable
-            operands: "[Attachment][RawLog][Content][message]"
+            operands: "[Attachment][0][Content][message]"
           - operator: constant
             operands: "SNMP"
   rules:
@@ -28,17 +28,17 @@
     - id: "16003"
       pattern: "request\\s+received\\sfrom\\s(?<srcAddr>[\\w\\.-]+)\\s+with\\sunknown\\scommunity\\sstring\\spublic\\s<000>"
     - id: "16004"
-      pattern: "SSH.*\\sNew\\sconnection\\sfrom\\sip\\s%{IP:[Attachment][RawLog][Content][source][address]}\\sport\\s%{POSINT:[Attachment][RawLog][Content][source][port]:int}<000>"
+      pattern: "SSH.*\\sNew\\sconnection\\sfrom\\sip\\s%{IP:[Attachment][0][Content][source][address]}\\sport\\s%{POSINT:[Attachment][0][Content][source][port]:int}<000>"
     - id: "16005"
       pattern: "kex:chosen\\salgorithms\\sfor\\s\\(client->server\\):\\sencryption:(?<encr>.*)\\smac:(?<smac>.*)\\scompression:(?<comp>.*)<000>"
     - id: "16006"
       pattern: "kex:chosen\\salgorithms\\sfor\\s\\(server->client\\):\\sencryption:(.*)\\smac:(.*)\\scompression:(.*)<000>"
     - id: "16007"
-      pattern: "Accepted\\spassword\\sfor\\sROOT\\sfrom\\s%{IP:[Attachment][RawLog][Content][source][address]}\\sport\\s%{POSINT:[Attachment][RawLog][Content][source][port]:int}\\s*"
+      pattern: "Accepted\\spassword\\sfor\\sROOT\\sfrom\\s%{IP:[Attachment][0][Content][source][address]}\\sport\\s%{POSINT:[Attachment][0][Content][source][port]:int}\\s*"
     - id: "16008"
       pattern: "User\\s(?<userName>.*)\\slogout<000>"
     - id: "16009"
-      pattern: "User\\s%{NOTSPACE:user}\\slogin\\s(?<tty>.*)\\sfrom\\s%{IP:[Attachment][RawLog][Content][source][address]}<000>"
+      pattern: "User\\s%{NOTSPACE:user}\\slogin\\s(?<tty>.*)\\sfrom\\s%{IP:[Attachment][0][Content][source][address]}<000>"
     - id: "16010"
       pattern: "SMLT\\s%{INT:id}\\sUP<000>"
     - id: "16011"
@@ -96,13 +96,13 @@
     - id: "16037"
       pattern: "Trap: bsnConfigurationSavedToNvram"
     - id: "16038"
-      pattern: "Successful connection from IP address: %{IP:[Attachment][RawLog][Content][source][address]}"
+      pattern: "Successful connection from IP address: %{IP:[Attachment][0][Content][source][address]}"
     - id: "16039"
-      pattern: "Session opened from IP address: %{IP:[Attachment][RawLog][Content][source][address]}, access mode: (?<mode>.*)"
+      pattern: "Session opened from IP address: %{IP:[Attachment][0][Content][source][address]}, access mode: (?<mode>.*)"
     - id: "16040"
-      pattern: "Session closed \\((.*)\\), IP address: %{IP:[Attachment][RawLog][Content][source][address]}, access mode: (?<mode>.*)"
+      pattern: "Session closed \\((.*)\\), IP address: %{IP:[Attachment][0][Content][source][address]}, access mode: (?<mode>.*)"
     - id: "16041"
-      pattern: "Connection closed \\((?<desc>.*)\\), IP address: %{IP:[Attachment][RawLog][Content][source][address]}"
+      pattern: "Connection closed \\((?<desc>.*)\\), IP address: %{IP:[Attachment][0][Content][source][address]}"
     - id: "16042"
       pattern: "ssh\\((?<srcAddr>[\\w\\.-]*)\\): %{INT:Num} days, (?<date>[\\d:]+): (?<status>.*)"
     - id: "16043"
@@ -122,9 +122,9 @@
     - id: "16050"
       pattern: "Trap: bsnLoginFailure"
     - id: "16051"
-      pattern: "Unauthorized connection attempt from IP address: %{IP:[Attachment][RawLog][Content][source][address]} by (?<status>.*)."
+      pattern: "Unauthorized connection attempt from IP address: %{IP:[Attachment][0][Content][source][address]} by (?<status>.*)."
     - id: "16052"
-      pattern: "Disallowed connection attempt from IP address: %{IP:[Attachment][RawLog][Content][source][address]}"
+      pattern: "Disallowed connection attempt from IP address: %{IP:[Attachment][0][Content][source][address]}"
     - id: "16053"
       pattern: "Failed login from IP address: (?<srcAddr>[\\w\\.-]+)"
     - id: "16054"

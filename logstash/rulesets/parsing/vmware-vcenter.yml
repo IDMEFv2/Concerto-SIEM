@@ -1,16 +1,16 @@
 ﻿ruleset:
   name: vmware_vcenter_parsing
-  field: "[Attachment][RawLog][Content][message]"
+  field: "[Attachment][0][Content][message]"
   predicate:
     operator: match
     operands:
       - operator: variable
-        operands: "[Attachment][RawLog][Content][message]"
+        operands: "[Attachment][0][Content][message]"
       - operator: constant
         operands: "\\S+Net\\S*:|START:"
   rules:
     - id: "21001"
-      pattern: "START: %{NOTSPACE:[Attachment][RawLog][Content][service][name]} pid=%{NOTSPACE:pidNum} from=%{NOTSPACE:[Attachment][RawLog][Content][source][address]}"
+      pattern: "START: %{NOTSPACE:[Attachment][0][Content][service][name]} pid=%{NOTSPACE:pidNum} from=%{NOTSPACE:[Attachment][0][Content][source][address]}"
       samples:
         - "Aug 31 10:10:10 192.168.1.1 xinetd[4787]: START: vmware-authd pid=17922 from=192.168.1.2"
     - id: "21002"
