@@ -86,6 +86,7 @@ services:
         - ./gui/config/auth.conf:/etc/prewikka/conf.d/auth.conf:ro,Z
         - ./gui/config/idmefv2.conf:/etc/prewikka/conf.d/idmefv2.conf:ro,Z
         - ./gui/config/logs.conf:/etc/prewikka/conf.d/logs.conf:ro,Z
+        - ./gui/config/command.conf:/etc/prewikka/conf.d/command.conf:ro,Z
         - ./gui/config/menu.yml:/etc/prewikka/menu.yml:ro,Z
       ports:
         # 127.0.0.1 prefix keeps both ports host-only.

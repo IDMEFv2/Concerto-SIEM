@@ -57,6 +57,9 @@ spec:
             mountPath: /etc/prewikka/conf.d/logs.conf
             subPath: logs.conf
           - name: config
+            mountPath: /etc/prewikka/conf.d/command.conf
+            subPath: command.conf
+          - name: config
             mountPath: /etc/prewikka/menu.yml
             subPath: menu.yml
       volumes:
