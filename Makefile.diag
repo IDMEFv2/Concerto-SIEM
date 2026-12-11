@@ -10,7 +10,7 @@
 # Run `make diag-help` for a list of available targets.
 # ============================================================
 
-COMPOSE    = sudo podman-compose -p proto -f docker-compose.yml
+COMPOSE    = sudo $(CONTAINER_BIN) compose -p proto -f docker-compose.yml
 EVIDENCE   = evidence.txt
 
 # ------------------------------------------------------------
