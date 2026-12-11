@@ -1,6 +1,9 @@
 FROM registry.fedoraproject.org/fedora-minimal:37
 
-RUN microdnf -y update && microdnf -y install postgresql diffutils patch vim prewikka preludedb-pgsql python-kafka git gettext python3-devel python3-configargparse python3-babel python3-lesscpy python3-setuptools python3-pytzdata && microdnf clean all
+RUN microdnf -y update && microdnf -y install postgresql diffutils curl jq patch vim prewikka preludedb-pgsql python-kafka git gettext python3-devel python3-configargparse python3-babel python3-lesscpy python3-setuptools python3-pytzdata && microdnf clean all
+
+COPY soar.sh /soar.sh
+RUN chmod +x /soar.sh
 
 WORKDIR /concerto
 

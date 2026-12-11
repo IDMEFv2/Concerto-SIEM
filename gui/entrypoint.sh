@@ -3,6 +3,8 @@
 set -u
 set -o pipefail
 
+sed -i "s|^URL=.*|URL=\"${SHUFFLE_URL//&/\\&}\"|" /soar.sh
+
 echo "Waiting for database to be ready ..."
 while true; do
     pg_isready -U $POSTGRES_CONCERTO_USER -h postgres

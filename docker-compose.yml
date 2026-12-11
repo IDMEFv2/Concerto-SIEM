@@ -78,6 +78,7 @@ services:
         POSTGRES_CONCERTO_DB: ${POSTGRES_CONCERTO_DB:-concerto}
         ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:-elastic}
         GUI_PASSWORD: ${GUI_PASSWORD:-S4Sadmin}
+        SHUFFLE_URL: ${SHUFFLE_URL:-empty}
       volumes:
         # Entrypoint and Prewikka configuration files.
         # All mounted read-only so the container cannot modify them.

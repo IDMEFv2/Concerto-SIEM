@@ -60,6 +60,9 @@ spec:
             mountPath: /etc/prewikka/conf.d/command.conf
             subPath: command.conf
           - name: config
+            mountPath: /soar.sh
+            subPath: soar.sh
+          - name: config
             mountPath: /etc/prewikka/menu.yml
             subPath: menu.yml
       volumes:
