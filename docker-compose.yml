@@ -256,9 +256,10 @@ services:
             "CMD-SHELL",
             "curl -fs http://localhost:9600/_node >/dev/null"
           ]
-        interval: 15s
-        timeout: 10s
-        retries: 30
+        interval: 5s
+        timeout: 3s
+        start_period: 45s
+        retries: 15
       depends_on:
         # Needs Elasticsearch to store data and Kafka to publish.
         es01:
@@ -335,6 +336,18 @@ services:
         interval: 15s
         timeout: 10s
         retries: 30
+
+    autoheal:
+      image: willfarrell/autoheal:latest
+      restart: always
+      environment:
+        AUTOHEAL_CONTAINER_LABEL: all
+        AUTOHEAL_INTERVAL: 5
+        AUTOHEAL_START_PERIOD: 45
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+      networks:
+        - proto
 
 # ------------------------------------------------------------
 # Networks
