@@ -30,4 +30,4 @@ jobs:
 
       - name: Check docker compose proxy file
         run: |
-          docker compose -f docker-compose.proxy.yml config --quiet
+          docker compose -f docker-compose.yml -f docker-compose.proxy.yml config --quiet
