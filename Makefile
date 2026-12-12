@@ -1,7 +1,7 @@
 # ============================================================
 # Concerto SIEM - Master Makefile
 # ============================================================
-# Manages the lifecycle of the Concerto SIEM stack using Podman
+# Manages the installation of the Concerto SIEM stack using Podman
 # or Docker and the "compose" component.
 #
 # Quick start:
@@ -33,7 +33,7 @@ help:
 	@echo "Concerto SIEM - Makefile targets"
 	@echo "=================================="
 	@echo ""
-	@echo "Lifecycle:"
+	@echo "Installation:"
 	@echo "  make up                Build and start the SIEM"
 	@echo "  make up-build          Rebuild images from scratch and start"
 	@echo "  make down              Stop the SIEM"
@@ -70,6 +70,7 @@ help:
 	@echo "Certificates:"
 	@echo "  make certs-help        List certificate targets"
 	@echo "  make certs-init        Generate a self-signed certificate"
+	@echo "  make certs-list        List existing certificates"
 	@echo "  make certs-force       Force regenerate the certificate"
 	@echo "  make certs-clean       Remove certificate files"
 	@echo ""
