@@ -22,8 +22,12 @@ jobs:
 
       - name: Check docker compose file
         run: |
-          docker-compose -f docker-compose.yml config --quiet
+          docker compose -f docker-compose.yml config --quiet
 
       - name: Check docker compose test file
         run: |
-          docker-compose -f docker-compose-test.yml config --quiet
+          docker compose -f docker-compose-test.yml config --quiet
+
+      - name: Check docker compose proxy file
+        run: |
+          docker compose -f docker-compose.proxy.yml config --quiet
