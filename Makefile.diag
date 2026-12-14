@@ -72,13 +72,13 @@ diag-quick:
 			echo "OK ($$(curl -s -u elastic:elastic http://localhost:9200/alerts/_count | grep -o '\"count\":[0-9]*' | cut -d: -f2) docs)"; \
 		else echo "FAIL"; fi
 	@printf "%-24s " "Logstash:"; \
-		if sudo podman exec proto_logstash_1 curl -sf http://localhost:9600/_node >/dev/null 2>&1; then echo "OK"; else echo "FAIL"; fi
+		if sudo $(CONTAINER_BIN) exec proto-logstash-1 curl -sf http://localhost:9600/_node >/dev/null 2>&1; then echo "OK"; else echo "FAIL"; fi
 	@printf "%-24s " "SIEM Web UI:"; \
 		if curl -sf -o /dev/null http://localhost:8000; then echo "OK"; else echo "FAIL"; fi
 	@printf "%-24s " "Kafdrop:"; \
 		if curl -sf -o /dev/null http://localhost:9201; then echo "OK"; else echo "FAIL"; fi
 	@printf "%-24s " "Kafka broker:"; \
-		if sudo podman exec proto_kafka1_1 kafka-topics --bootstrap-server kafka1:9092 --list >/dev/null 2>&1; then echo "OK"; else echo "FAIL"; fi
+		if sudo $(CONTAINER_BIN) exec proto-kafka1-1 kafka-topics --bootstrap-server kafka1:9092 --list >/dev/null 2>&1; then echo "OK"; else echo "FAIL"; fi
 	@echo ""
 	@echo "If any line shows FAIL, run 'make evidence' and attach the file to your issue."
 
@@ -90,8 +90,8 @@ diag-versions:
 	@echo "=== Versions ==="
 	@echo "Host OS:          $$(lsb_release -ds 2>/dev/null || grep PRETTY_NAME /etc/os-release | cut -d= -f2 | tr -d '\"')"
 	@echo "Kernel:           $$(uname -r)"
-	@echo "Podman:           $$(podman --version 2>/dev/null || echo 'not found')"
-	@echo "podman-compose:   $$(podman-compose --version 2>/dev/null || echo 'not found')"
+	@echo "Docker/Podman:    $$($(CONTAINER_BIN) --version 2>/dev/null || echo 'not found')"
+	@echo "Compose:          $$($(COMPOSE) version 2>/dev/null || echo 'not found')"
 	@echo "rsyslog:          $$(rsyslogd -v 2>/dev/null | head -1 || echo 'not installed')"
 	@echo "vm.max_map_count: $$(sysctl -n vm.max_map_count 2>/dev/null || echo 'unknown')"
 	@echo ""
@@ -153,7 +153,7 @@ diag-kafka:
 	@echo "=== Message counts (latest offset per topic) ==="
 	@for t in my_collected my_collected_cleaned my_collected_analyzed my_collected_ruled my_collected_ERR my_processed; do \
 		printf "%-28s " "$$t:"; \
-		sudo podman exec proto_kafka1_1 kafka-run-class kafka.tools.GetOffsetShell \
+		sudo $(CONTAINER_BIN) exec proto_kafka1_1 kafka-run-class kafka.tools.GetOffsetShell \
 			--bootstrap-server kafka1:9092 --topic $$t 2>/dev/null \
 			| awk -F: '{sum += $$3} END {print sum+0}'; \
 	done
@@ -164,7 +164,7 @@ diag-kafka:
 diag-resources:
 	@echo ""
 	@echo "=== Container resource usage ==="
-	@sudo podman stats --no-stream 2>/dev/null || echo "Cannot read podman stats."
+	@sudo $(CONTAINER_BIN) stats --no-stream 2>/dev/null || echo "Cannot read $(CONTAINER_BIN) stats."
 	@echo ""
 	@echo "=== Disk usage of data volumes ==="
 	@du -sh elasticsearch_data elasticsearch_logs kafka_logs postgres_data 2>/dev/null || true
@@ -178,7 +178,7 @@ diag-logs:
 	@for c in proto_logstash_1 proto_es01_1 proto_correlator_1 proto_gui_1; do \
 		echo ""; \
 		echo "--- $$c ---"; \
-		sudo podman logs --tail 30 $$c 2>&1 || echo "cannot read logs for $$c"; \
+		sudo $(CONTAINER_BIN) logs --tail 30 $$c 2>&1 || echo "cannot read logs for $$c"; \
 	done
 
 # ------------------------------------------------------------
