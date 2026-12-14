@@ -25,7 +25,7 @@ diag-help:
 	@echo "  make diag              Run all passive checks in sequence"
 	@echo "  make diag-versions     Host OS, kernel, Podman, rsyslog, .env (redacted)"
 	@echo "  make diag-quick	Quick health diagnostic for Elastic, Indexes, Logstash, Kafka, kafdrop and GUI"
-	@echo "  make diag-containers   Container status (podman-compose ps)"
+	@echo "  make diag-containers   Container status ( $(COMPOSE) ps)"
 	@echo "  make diag-services     HTTP reachability of Elasticsearch, Kafdrop, GUI, Logstash"
 	@echo "  make diag-elastic      Cluster health, indices, document counts"
 	@echo "  make diag-kafka        List Kafka topics"
@@ -146,14 +146,14 @@ diag-elastic:
 diag-kafka:
 	@echo ""
 	@echo "=== Kafka topics ==="
-	@sudo podman exec proto_kafka1_1 kafka-topics \
+	@sudo podman exec proto-kafka1-1 kafka-topics \
 		--bootstrap-server kafka1:9092 --list 2>/dev/null || \
 		echo "Cannot list Kafka topics."
 	@echo ""
 	@echo "=== Message counts (latest offset per topic) ==="
 	@for t in my_collected my_collected_cleaned my_collected_analyzed my_collected_ruled my_collected_ERR my_processed; do \
 		printf "%-28s " "$$t:"; \
-		sudo $(CONTAINER_BIN) exec proto_kafka1_1 kafka-run-class kafka.tools.GetOffsetShell \
+		sudo $(CONTAINER_BIN) exec proto-kafka1-1 kafka-run-class kafka.tools.GetOffsetShell \
 			--bootstrap-server kafka1:9092 --topic $$t 2>/dev/null \
 			| awk -F: '{sum += $$3} END {print sum+0}'; \
 	done
@@ -175,7 +175,7 @@ diag-resources:
 diag-logs:
 	@echo ""
 	@echo "=== Recent logs (last 30 lines each) ==="
-	@for c in proto_logstash_1 proto_es01_1 proto_correlator_1 proto_gui_1; do \
+	@for c in proto-logstash-1 proto-es01-1 proto-correlator-1 proto-gui-1; do \
 		echo ""; \
 		echo "--- $$c ---"; \
 		sudo $(CONTAINER_BIN) logs --tail 30 $$c 2>&1 || echo "cannot read logs for $$c"; \
