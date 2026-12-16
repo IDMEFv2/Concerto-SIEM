@@ -165,9 +165,44 @@ ps: check_bin
 
 # Start the stack. The output is redirected to the `logs` file
 # so the terminal stays usable. The stack runs in the background.
+PROJECT_NAME  ?= proto
+COMPOSE_FILE  ?= docker-compose.yml
+LOG_FILE      ?= logs
+
 .PHONY: up
 up: check_bin $(ELASTIC_MMC) $(PROTO_DIRS)
-	(sudo $(CONTAINER_BIN) compose -p proto -f docker-compose.yml up 1>>logs 2>&1 &)
+	@echo "[$$(date '+%H:%M:%S')] Starting Concerto Security..." | tee -a "$(LOG_FILE)"; \
+	sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" up -d 1>>"$(LOG_FILE)" 2>&1; \
+	rc=$$?; \
+	wait_stack() { \
+	  local timeout=180 elapsed=0; \
+	  while [ "$$elapsed" -lt "$$timeout" ]; do \
+	    states=$$(sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" ps -a --format '{{.State}}' 2>/dev/null || true); \
+	    statuses=$$(sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" ps -a --format '{{.Status}}' 2>/dev/null || true); \
+	    if echo "$$states" | grep -Eq 'created|restarting'; then \
+	      sleep 3; elapsed=$$((elapsed + 3)); continue; \
+	    fi; \
+	    if echo "$$statuses" | grep -qi 'health: starting'; then \
+	      sleep 3; elapsed=$$((elapsed + 3)); continue; \
+	    fi; \
+	    return 0; \
+	  done; \
+	  return 1; \
+	}; \
+	wait_stack; \
+	echo "[$$(date '+%H:%M:%S')] Verifying the configuration..." | tee -a "$(LOG_FILE)"; \
+	sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" up -d 1>>"$(LOG_FILE)" 2>&1; \
+	rc=$$?; \
+	wait_stack; \
+	pending=$$(sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" ps -a --format '{{.State}}' 2>/dev/null | grep -Ec 'created|restarting' || true); \
+	unhealthy=$$(sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" ps -a --format '{{.Status}}' 2>/dev/null | grep -ci 'unhealthy' || true); \
+	if [ "$$rc" -eq 0 ] && [ "$$pending" -eq 0 ] && [ "$$unhealthy" -eq 0 ]; then \
+	  echo "[$$(date '+%H:%M:%S')] Concerto Security is up!" | tee -a "$(LOG_FILE)"; \
+	  exit 0; \
+	else \
+	  echo "[$$(date '+%H:%M:%S')] KO : Concerto Security is not started, please review the log file." | tee -a "$(LOG_FILE)"; \
+	  exit 1; \
+	fi
 
 # Rebuild all images from scratch (no cache), then recreate the
 # containers. Use this after changing a Dockerfile or when an
