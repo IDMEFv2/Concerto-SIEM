@@ -19,7 +19,7 @@
 # ============================================================
 
 # Container and network names.
-PROXY_CONTAINER  = proto_proxy
+PROXY_CONTAINER  = proto-proxy
 PROXY_NETWORK    = proto_proto
 PROXY_IMAGE      = docker.io/library/nginx:alpine
 

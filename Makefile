@@ -214,7 +214,7 @@ up-build: check_bin $(ELASTIC_MMC) $(PROTO_DIRS)
 # Stop and remove the containers of the main stack.
 # Data volumes on the host are preserved.
 .PHONY: down
-down: check_bin down-proxy
+down: check_bin proxy-down
 	sudo $(CONTAINER_BIN) compose -p proto -f docker-compose.yml down
 
 # Remove the locally built images of the main stack.
