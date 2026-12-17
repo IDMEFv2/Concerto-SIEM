@@ -36,7 +36,7 @@ diag-help:
 	@echo "  make diag-flow         Send a test syslog message and check ingestion"
 	@echo ""
 	@echo "Reporting:"
-	@echo "  make evidence          Collect all passive checks into evidence.txt"
+	@echo "  make diag-evidence     Collect all passive checks into evidence.txt"
 	@echo "                         Attach the file to a GitHub issue"
 	@echo ""
 	@echo "This help:"
@@ -50,7 +50,7 @@ diag: diag-versions diag-containers diag-services diag-elastic diag-kafka diag-r
 	@echo ""
 	@echo "=== Diagnostic complete ==="
 	@echo "For end-to-end log/alert flow: make diag-flow"
-	@echo "To collect all evidence into a file: make evidence"
+	@echo "To collect all evidence into a file: make diag-evidence"
 	@echo "For a list of all diagnostic targets: make diag-help"
 
 
@@ -208,7 +208,7 @@ diag-flow:
 # ------------------------------------------------------------
 # Collect all evidence into evidence.txt
 # ------------------------------------------------------------
-evidence:
+diag-evidence:
 	@echo "Collecting diagnostic evidence into $(EVIDENCE) ..."
 	@echo "============================================================" > $(EVIDENCE)
 	@echo "Concerto SIEM - Diagnostic Evidence" >> $(EVIDENCE)

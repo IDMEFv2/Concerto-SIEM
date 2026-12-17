@@ -43,9 +43,9 @@ help:
 	@echo "Testing:"
 	@echo "  make tests_logs        Send example logs to the SIEM"
 	@echo "  make tests_idmefv2     Send example IDMEFv2 alerts"
-	@echo "  make up-test           Start the NGINX test webserver"
-	@echo "  make down-test         Stop the NGINX test webserver"
-	@echo "  make clean-test        Remove the NGINX test webserver"
+	@echo "  make test-up           Start the NGINX test webserver"
+	@echo "  make test-down         Stop the NGINX test webserver"
+	@echo "  make test-clean        Remove the NGINX test webserver"
 	@echo ""
 	@echo "Syslog forwarding:"
 	@echo "  make log-help          List syslog forwarding targets"
@@ -56,8 +56,8 @@ help:
 	@echo ""
 	@echo "Reverse proxy:"
 	@echo "  make proxy-help        List reverse proxy targets"
-	@echo "  make up-proxy          Start the reverse proxy"
-	@echo "  make down-proxy        Stop the reverse proxy"
+	@echo "  make proxy-up          Start the reverse proxy"
+	@echo "  make proxy-down        Stop the reverse proxy"
 	@echo "  make proxy-test        Test the proxy from the host"
 	@echo ""
 	@echo "Diagnostics:"
@@ -65,7 +65,7 @@ help:
 	@echo "  make diag              Run all passive diagnostic checks"
 	@echo "  make diag-quick        Quick OK/FAIL health check"
 	@echo "  make diag-flow         End-to-end log and alert flow test"
-	@echo "  make evidence          Collect diagnostics into evidence.txt"
+	@echo "  make diag-evidence          Collect diagnostics into evidence.txt"
 	@echo ""
 	@echo "Certificates:"
 	@echo "  make certs-help        List certificate targets"
@@ -84,7 +84,7 @@ help:
 
 # Elasticsearch requires vm.max_map_count >= 262144. If the
 # current value is lower, this target runs automatically as a
-# dependency of `up`, `up-build`, and `up-test`.
+# dependency of `up`, `up-build`, and `test-up`.
 .PHONY: max_map_count
 max_map_count:
 	sudo sysctl -w vm.max_map_count=262144
@@ -236,13 +236,13 @@ clean: clean_container certs-clean down
 # (HTTP 200, 403, 404, 500 responses) for the SIEM.
 
 # Start the NGINX test webserver.
-.PHONY: up-test
-up-test: check_bin $(ELASTIC_MMC) $(PROTO_DIRS_TEST)
+.PHONY: test-up
+test-up: check_bin $(ELASTIC_MMC) $(PROTO_DIRS_TEST)
 	(sudo $(CONTAINER_BIN) compose -p proto -f docker-compose-test.yml up 1>>logs 2>&1 &)
 
 # Stop the NGINX test webserver.
-.PHONY: down-test
-down-test: check_bin
+.PHONY: test-down
+test-down: check_bin
 	sudo $(CONTAINER_BIN) compose -p proto -f docker-compose-test.yml down
 
 # Remove the NGINX test webserver image.
@@ -251,8 +251,8 @@ clean_container-test: check_bin down-test
 	sudo $(CONTAINER_BIN) rmi localhost/proto_nginx
 
 # Full reset of the NGINX test webserver, including its data.
-.PHONY: clean-test
-clean-test: clean_container-test check_bin down-test
+.PHONY: test-clean
+test-clean: clean_container-test check_bin down-test
 	sudo rm -rvf nginx_data
 
 # ============================================================
@@ -263,14 +263,14 @@ clean-test: clean_container-test check_bin down-test
 
 # Send example syslog lines from tests/example_logs to the SIEM.
 # A temporary container is built and run on the proto network.
-.PHONY: tests_logs
-tests_logs: check_bin
+.PHONY: tests-logs
+tests-logs: check_bin
 	sudo $(CONTAINER_BIN) build -t proto_tests -f tests/Dockerfile tests/
 	sudo $(CONTAINER_BIN) run --rm --name=proto_tests_logs -v $(shell pwd)/tests/example_logs:/logs:Z,ro -v $(shell pwd)/tests/entrypoint_tests_logs.sh:/entrypoint.sh:Z,ro --net proto_proto --network-alias tests-logs proto_tests
 
 # Send example IDMEFv2 alerts from tests/example_idmefv2 to the SIEM.
-.PHONY: tests_idmefv2
-tests_idmefv2: check_bin
+.PHONY: tests-idmefv2
+tests-idmefv2: check_bin
 	sudo $(CONTAINER_BIN) build -t proto_tests -f tests/Dockerfile tests/
 	sudo $(CONTAINER_BIN) run --rm --name=proto_tests_idmefv2 -v $(shell pwd)/tests/example_idmefv2:/idmefv2:Z,ro -v $(shell pwd)/tests/entrypoint_tests_idmefv2.py:/entrypoint.sh:Z,ro --net proto_proto --network-alias tests-idmefv2 proto_tests
 
@@ -287,7 +287,7 @@ tests_idmefv2: check_bin
 # Syslog forwarding targets: log-status, log-start, log-stop, log-clear, ...
 -include Makefile.syslog
 
-# Reverse proxy targets: up-proxy, down-proxy, proxy-reload, ...
+# Reverse proxy targets: proxy-up, proxy-down, proxy-reload, ...
 -include Makefile.proxy
 
 # Self-signed certificate targets: certs-init, certs-force, ...

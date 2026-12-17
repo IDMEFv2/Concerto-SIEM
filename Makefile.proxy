@@ -40,8 +40,8 @@ proxy-help:
 	@echo "Concerto SIEM - Reverse proxy targets"
 	@echo "======================================"
 	@echo ""
-	@echo "  make up-proxy        Start the reverse proxy"
-	@echo "  make down-proxy      Stop and remove the reverse proxy"
+	@echo "  make proxy-up        Start the reverse proxy"
+	@echo "  make proxy-down      Stop and remove the reverse proxy"
 	@echo "  make proxy-reload    Apply NGINX config changes without downtime"
 	@echo "  make proxy-logs      Follow proxy logs in real time"
 	@echo "  make proxy-shell     Open a shell inside the proxy container"
@@ -97,8 +97,8 @@ proxy-check:
 #   -p 80:80 -p 443:443           publish public ports
 #   -v .../conf.d:/etc/nginx/conf.d:ro    mount NGINX config
 #   -v .../certs:/etc/nginx/certs:ro      mount TLS certificate
-.PHONY: up-proxy
-up-proxy: proxy-check certs-init
+.PHONY: proxy-up
+proxy-up: proxy-check certs-init
 	@echo "Removing any existing proxy container..."
 	@sudo $(CONTAINER_BIN) rm -f $(PROXY_CONTAINER) 2>/dev/null || true
 	@echo "Starting NGINX reverse proxy..."
@@ -119,8 +119,8 @@ up-proxy: proxy-check certs-init
 # ------------------------------------------------------------
 # Only the proxy container is affected. The main Concerto stack
 # keeps running.
-.PHONY: down-proxy
-down-proxy:
+.PHONY: proxy-down
+proxy-down:
 	@echo "Stopping and removing the proxy container..."
 	@sudo $(CONTAINER_BIN) rm -f $(PROXY_CONTAINER) 2>/dev/null || true
 	@echo "Done."
