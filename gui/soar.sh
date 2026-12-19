@@ -16,7 +16,11 @@ fi
 URL=
 
 # Build a safely escaped JSON payload from the IP argument
-PAYLOAD=$(jq -n --arg ip "$1" '{ip: $ip}')
+PAYLOAD=$(jq -n --arg ip "$1" --arg id "$2" '{
+  ip: $ip,
+  "idmefv2.id": $id,
+  action: "analyze"
+}')
 
 # Send the POST request silently on stdout while surfacing curl errors on stderr
 RESPONSE=$(curl -sS -X POST "$URL" \
