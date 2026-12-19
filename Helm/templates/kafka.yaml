@@ -36,7 +36,8 @@ spec:
         app: kafka-tmpl
     spec:
       containers:
-      - image: {{ coalesce .Values.kafka.image.repository .Values.global.image.repository }}/{{ .Values.kafka.image.name }}:{{ coalesce .Values.kafka.image.tag .Values.global.image.tag }}
+      - image: "{{ coalesce .Values.kafka.image.repository .Values.global.image.repository }}/{{ .Values.kafka.image.name }}:{{ coalesce .Values.kafka.image.tag .Values.global.image.tag }}"
+        imagePullPolicy: "{{ coalesce .Values.kafka.image.pullPolicy .Values.global.image.pullPolicy }}"
         name: kafka
         env:
         - name: KAFKA_NODE_ID

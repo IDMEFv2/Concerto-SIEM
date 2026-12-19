@@ -32,7 +32,8 @@ spec:
         app: kafdrop-tmpl
     spec:
       containers:
-      - image: {{ coalesce .Values.kafdrop.image.repository .Values.global.image.repository }}/{{ .Values.kafdrop.image.name }}:{{ coalesce .Values.kafdrop.image.tag .Values.global.image.tag }}
+      - image: "{{ coalesce .Values.kafdrop.image.repository .Values.global.image.repository }}/{{ .Values.kafdrop.image.name }}:{{ coalesce .Values.kafdrop.image.tag .Values.global.image.tag }}"
+        imagePullPolicy: "{{ coalesce .Values.kafdrop.image.pullPolicy .Values.global.image.pullPolicy }}"
         name: kafdrop
         env:
         - name: KAFKA_BROKERCONNECT

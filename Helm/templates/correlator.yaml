@@ -18,6 +18,7 @@ spec:
     spec:
       containers:
       - image: "{{ coalesce .Values.correlator.image.repository .Values.global.image.repository }}/{{ .Values.correlator.image.name }}:{{ coalesce .Values.correlator.image.tag .Values.global.image.tag }}"
+        imagePullPolicy: "{{ coalesce .Values.correlator.image.pullPolicy .Values.global.image.pullPolicy }}"
         name: correlator
         volumeMounts:
           - name: correlator-configmap

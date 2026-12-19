@@ -41,6 +41,7 @@ spec:
     spec:
       containers:
       - image: "{{ coalesce .Values.logstash.image.repository .Values.global.image.repository }}/{{ .Values.logstash.image.name }}:{{ coalesce .Values.logstash.image.tag .Values.global.image.tag }}"
+        imagePullPolicy: "{{ coalesce .Values.logstash.image.pullPolicy .Values.global.image.pullPolicy }}"
         name: logstash
         env:
         - name: LS_JAVA_OPTS

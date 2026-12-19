@@ -32,7 +32,8 @@ spec:
         app: kowl-tmpl
     spec:
       containers:
-      - image: {{ coalesce .Values.kowl.image.repository .Values.global.image.repository }}/{{ .Values.kowl.image.name }}:{{ coalesce .Values.kowl.image.tag .Values.global.image.tag }}
+      - image: "{{ coalesce .Values.kowl.image.repository .Values.global.image.repository }}/{{ .Values.kowl.image.name }}:{{ coalesce .Values.kowl.image.tag .Values.global.image.tag }}"
+        imagePullPolicy: "{{ coalesce .Values.kowl.image.pullPolicy .Values.global.image.pullPolicy }}"
         name: kowl
         env:
         - name: KAFKA_BROKERS

@@ -13,6 +13,7 @@ spec:
       containers:
       - name: setup
         image: "{{ coalesce .Values.setup.image.repository .Values.global.image.repository }}/{{ .Values.setup.image.name }}:{{ coalesce .Values.setup.image.tag .Values.global.image.tag }}"
+        imagePullPolicy: "{{ coalesce .Values.setup.image.pullPolicy .Values.global.image.pullPolicy }}"
         env:
         - name: POSTGRES_PASSWORD
           value: {{ .Values.postgresql.db.password }}
