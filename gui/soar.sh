@@ -23,7 +23,7 @@ PAYLOAD=$(jq -n --arg ip "$1" --arg id "$2" '{
 }')
 
 # Send the POST request silently on stdout while surfacing curl errors on stderr
-RESPONSE=$(curl -sS -X POST "$URL" \
+RESPONSE=$(curl --max-time 60 -sS -X POST "$URL" \
   -H "Content-Type: application/json" \
   -d "$PAYLOAD")
 
