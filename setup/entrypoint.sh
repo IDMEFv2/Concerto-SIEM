@@ -35,7 +35,7 @@ until curl --user elastic:$ELASTIC_PASSWORD 'http://es01:9200/_cluster/health?wa
 done
 
 curl -u elastic:$ELASTIC_PASSWORD \
--X PUT localhost:9200/_index_template/proto-default \
+-X PUT localhost:9200/_index_template/concerto-default \
 -H 'Content-Type: application/json' \
 -d '{
   "index_patterns": [

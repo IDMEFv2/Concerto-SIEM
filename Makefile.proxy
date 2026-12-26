@@ -12,15 +12,15 @@
 #
 # Prerequisite:
 #   The main Concerto stack must be running (`make up`), so that
-#   the proto_proto network exists and the `gui` service is
+#   the concerto_kubnet network exists and the `gui` service is
 #   reachable by name.
 #
 # Run `make proxy-help` for a list of targets.
 # ============================================================
 
 # Container and network names.
-PROXY_CONTAINER  = proto-proxy
-PROXY_NETWORK    = proto_proto
+PROXY_CONTAINER  = concerto-proxy
+PROXY_NETWORK    = concerto_kubnet
 PROXY_IMAGE      = docker.io/library/nginx:alpine
 
 # Ports published to the host. These are the only ports exposed
@@ -67,7 +67,7 @@ proxy-check:
 		echo "Run 'make up' first and wait for the stack to be healthy."; \
 		exit 1; \
 	fi
-	@if ! sudo $(CONTAINER_BIN) container inspect proto-gui-1; then \
+	@if ! sudo $(CONTAINER_BIN) container inspect concerto-gui-1; then \
 		echo "ERROR: The main Concerto stack is not running."; \
 		echo "Run 'make up' first and wait for the stack to be healthy."; \
 		exit 1; \

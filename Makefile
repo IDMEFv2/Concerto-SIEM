@@ -103,26 +103,26 @@ endif
 
 # The main stack needs these host directories for persistent
 # storage. If elasticsearch_data is missing, the stack has never
-# been started on this host, so proto_dirs is invoked to create
+# been started on this host, so concerto_dirs is invoked to create
 # the full set.
-PROTO_DIRS :=
+CONCERTO_DIRS :=
 ifeq ($(wildcard elasticsearch_data),)
-	PROTO_DIRS = proto_dirs
+	CONCERTO_DIRS = concerto_dirs
 endif
 
-PROTO_DIRS_TEST := proto_dirs-test
+CONCERTO_DIRS_TEST := concerto_dirs-test
 
 # Create the persistent data directories for the main stack.
 # The chown ensures the containers (which run as UID 1000 for
 # Elasticsearch and PostgreSQL) can write to them.
-.PHONY: proto_dirs
-proto_dirs:
+.PHONY: concerto_dirs
+concerto_dirs:
 	sudo mkdir -pv elasticsearch_data elasticsearch_logs kafka_logs postgres_data
 	sudo chown -R 1000:0 elasticsearch_data elasticsearch_logs postgres_data
 
 # Create the persistent data directory for the NGINX test webserver.
-.PHONY: proto_dirs-test
-proto_dirs-test:
+.PHONY: concerto_dirs-test
+concerto_dirs-test:
 	sudo mkdir -pv nginx_data
 	sudo chown -R 1000:0 nginx_data
 
@@ -165,13 +165,13 @@ ps: check_bin
 
 # Start the stack. The output is redirected to the `logs` file
 # so the terminal stays usable. The stack runs in the background.
-PROJECT_NAME  ?= proto
+PROJECT_NAME  ?= concerto
 COMPOSE_FILE  ?= docker-compose.yml
 LOG_FILE      ?= logs
 
 .PHONY: up
-up: check_bin $(ELASTIC_MMC) $(PROTO_DIRS)
-	@echo "[$$(date '+%H:%M:%S')] Starting Concerto Security..." | tee -a "$(LOG_FILE)"; \
+up: check_bin $(ELASTIC_MMC) $(CONCERTO_DIRS)
+	@echo "[$$(date '+%H:%M:%S')] Starting Concerto SIEM..." | tee -a "$(LOG_FILE)"; \
 	sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" up -d 1>>"$(LOG_FILE)" 2>&1; \
 	rc=$$?; \
 	wait_stack() { \
@@ -197,10 +197,10 @@ up: check_bin $(ELASTIC_MMC) $(PROTO_DIRS)
 	pending=$$(sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" ps -a --format '{{.State}}' 2>/dev/null | grep -Ec 'created|restarting' || true); \
 	unhealthy=$$(sudo "$(CONTAINER_BIN)" compose -p "$(PROJECT_NAME)" -f "$(COMPOSE_FILE)" ps -a --format '{{.Status}}' 2>/dev/null | grep -ci 'unhealthy' || true); \
 	if [ "$$rc" -eq 0 ] && [ "$$pending" -eq 0 ] && [ "$$unhealthy" -eq 0 ]; then \
-	  echo "[$$(date '+%H:%M:%S')] Concerto Security is up!" | tee -a "$(LOG_FILE)"; \
+	  echo "[$$(date '+%H:%M:%S')] Concerto SIEM is up!" | tee -a "$(LOG_FILE)"; \
 	  exit 0; \
 	else \
-	  echo "[$$(date '+%H:%M:%S')] KO : Concerto Security is not started, please review the log file." | tee -a "$(LOG_FILE)"; \
+	  echo "[$$(date '+%H:%M:%S')] KO : Concerto SIEM is not started, please review the log file." | tee -a "$(LOG_FILE)"; \
 	  exit 1; \
 	fi
 
@@ -208,19 +208,19 @@ up: check_bin $(ELASTIC_MMC) $(PROTO_DIRS)
 # containers. Use this after changing a Dockerfile or when an
 # image is suspected to be stale.
 .PHONY: up-build
-up-build: check_bin $(ELASTIC_MMC) $(PROTO_DIRS)
-	(sudo $(CONTAINER_BIN) compose -p proto -f docker-compose.yml build --no-cache 1>>logs 2>&1 && sudo $(CONTAINER_BIN) compose -p proto -f docker-compose.yml up --build --force-recreate 1>>logs 2>&1 &)
+up-build: check_bin $(ELASTIC_MMC) $(CONCERTO_DIRS)
+	(sudo $(CONTAINER_BIN) compose -p concerto -f docker-compose.yml build --no-cache 1>>logs 2>&1 && sudo $(CONTAINER_BIN) compose -p concerto -f docker-compose.yml up --build --force-recreate 1>>logs 2>&1 &)
 
 # Stop and remove the containers of the main stack.
 # Data volumes on the host are preserved.
 .PHONY: down
 down: check_bin proxy-down
-	sudo $(CONTAINER_BIN) compose -p proto -f docker-compose.yml down
+	sudo $(CONTAINER_BIN) compose -p concerto -f docker-compose.yml down
 
 # Remove the locally built images of the main stack.
 .PHONY: clean_container
 clean_container: check_bin down
-	sudo $(CONTAINER_BIN) rmi localhost/proto_setup localhost/proto_es01 localhost/proto_logstash localhost/proto_kafka1 localhost/proto_kafdrop localhost/proto_gui localhost/proto_postgres localhost/proto_correlator || true
+	sudo $(CONTAINER_BIN) rmi localhost/concerto_setup localhost/concerto_es01 localhost/concerto_logstash localhost/concerto_kafka1 localhost/concerto_kafdrop localhost/concerto_gui localhost/concerto_postgres localhost/concerto_correlator || true
 
 # Full reset: stop the stack, remove images, and delete all
 # persistent data. The next `make up` starts from a clean state.
@@ -237,18 +237,18 @@ clean: clean_container certs-clean down
 
 # Start the NGINX test webserver.
 .PHONY: test-up
-test-up: check_bin $(ELASTIC_MMC) $(PROTO_DIRS_TEST)
-	(sudo $(CONTAINER_BIN) compose -p proto -f docker-compose-test.yml up 1>>logs 2>&1 &)
+test-up: check_bin $(ELASTIC_MMC) $(CONCERTO_DIRS_TEST)
+	(sudo $(CONTAINER_BIN) compose -p concerto -f docker-compose-test.yml up 1>>logs 2>&1 &)
 
 # Stop the NGINX test webserver.
 .PHONY: test-down
 test-down: check_bin
-	sudo $(CONTAINER_BIN) compose -p proto -f docker-compose-test.yml down
+	sudo $(CONTAINER_BIN) compose -p concerto -f docker-compose-test.yml down
 
 # Remove the NGINX test webserver image.
 .PHONY: clean_container-test
 clean_container-test: check_bin down-test
-	sudo $(CONTAINER_BIN) rmi localhost/proto_nginx
+	sudo $(CONTAINER_BIN) rmi localhost/concerto_nginx
 
 # Full reset of the NGINX test webserver, including its data.
 .PHONY: test-clean
@@ -262,17 +262,17 @@ test-clean: clean_container-test check_bin down-test
 # that ingestion and detection work end to end.
 
 # Send example syslog lines from tests/example_logs to the SIEM.
-# A temporary container is built and run on the proto network.
+# A temporary container is built and run on the kubnet network.
 .PHONY: tests-logs
 tests-logs: check_bin
-	sudo $(CONTAINER_BIN) build -t proto_tests -f tests/Dockerfile tests/
-	sudo $(CONTAINER_BIN) run --rm --name=proto_tests_logs -v $(shell pwd)/tests/example_logs:/logs:Z,ro -v $(shell pwd)/tests/entrypoint_tests_logs.sh:/entrypoint.sh:Z,ro --net proto_proto --network-alias tests-logs proto_tests
+	sudo $(CONTAINER_BIN) build -t concerto_tests -f tests/Dockerfile tests/
+	sudo $(CONTAINER_BIN) run --rm --name=concerto_tests_logs -v $(shell pwd)/tests/example_logs:/logs:Z,ro -v $(shell pwd)/tests/entrypoint_tests_logs.sh:/entrypoint.sh:Z,ro --net concerto_kubenet --network-alias tests-logs concerto_tests
 
 # Send example IDMEFv2 alerts from tests/example_idmefv2 to the SIEM.
 .PHONY: tests-idmefv2
 tests-idmefv2: check_bin
-	sudo $(CONTAINER_BIN) build -t proto_tests -f tests/Dockerfile tests/
-	sudo $(CONTAINER_BIN) run --rm --name=proto_tests_idmefv2 -v $(shell pwd)/tests/example_idmefv2:/idmefv2:Z,ro -v $(shell pwd)/tests/entrypoint_tests_idmefv2.py:/entrypoint.sh:Z,ro --net proto_proto --network-alias tests-idmefv2 proto_tests
+	sudo $(CONTAINER_BIN) build -t concerto_tests -f tests/Dockerfile tests/
+	sudo $(CONTAINER_BIN) run --rm --name=concerto_tests_idmefv2 -v $(shell pwd)/tests/example_idmefv2:/idmefv2:Z,ro -v $(shell pwd)/tests/entrypoint_tests_idmefv2.py:/entrypoint.sh:Z,ro --net concerto_kubenet --network-alias tests-idmefv2 concerto_tests
 
 # ============================================================
 # Included Makefiles

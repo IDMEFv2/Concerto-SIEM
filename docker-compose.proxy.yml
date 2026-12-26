@@ -3,7 +3,7 @@
 # ============================================================
 # This file is used in combination with the main docker-compose.yml:
 #
-#   sudo containe compose -p proto \
+#   sudo containe compose -p concerto \
 #     -f docker-compose.yml \
 #     -f docker-compose.proxy.yml up -d
 #
@@ -12,7 +12,7 @@
 #
 # The network declared below is marked as external because it is
 # created by the main docker-compose.yml. Its actual name is
-# "proto_proto" in the rootful context used by this project.
+# "concerto_kubnet" in the rootful context used by this project.
 #
 # The NGINX container is the ONLY service in the Concerto stack
 # that publishes ports to the public network. Every other service
@@ -51,7 +51,7 @@ services:
     # this network, the service name "gui" resolves to the GUI
     # container's IP address.
     networks:
-      - proto
+      - kubnet
 
     # Restart automatically on crash or host reboot, unless the
     # container was explicitly stopped by the operator.
@@ -67,7 +67,7 @@ services:
 # Networks
 # ----------------------------------------------------------
 networks:
-  proto:
+  kubnet:
     # The network is defined in the main docker-compose.yml.
     # Marking it external prevents this file from creating a
     # second, separate network, which would break name resolution
@@ -75,7 +75,7 @@ networks:
     external: true
     # Actual network name as seen by rootful.
     # Compose naming convention is <project>_<network>, so for
-    # a project named "proto" and a network named "proto", the
-    # result is "proto_proto".
+    # a project named "concerto" and a network named "kubnet", the
+    # result is "concerto_kubnet".
     # Verify with: sudo container network ls
-    name: proto_proto
+    name: concerto_kubnet

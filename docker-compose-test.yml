@@ -31,15 +31,15 @@ services:
         # free for the reverse proxy.
         - 127.0.0.1:8080:80
       networks:
-        - proto
+        - kubnet
       restart: on-failure
 
 # ------------------------------------------------------------
 # Networks
 # ------------------------------------------------------------
-# Uses a network also named "proto". When started with the same
-# project name (`-p proto`), this joins the same network as the
+# Uses a network also named "kubnet". When started with the same
+# project name (`-p concerto`), this joins the same network as the
 # main stack, so the test webserver can reach Logstash by name.
 networks:
-  proto:
+  kubnet:
     driver: bridge

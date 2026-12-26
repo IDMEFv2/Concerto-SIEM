@@ -43,7 +43,7 @@ data:
     done
     
     curl -u elastic:elastic \
-    -X PUT localhost:9200/_index_template/proto-default \
+    -X PUT localhost:9200/_index_template/concerto-default \
     -H 'Content-Type: application/json' \
     -d '{
       "index_patterns": [

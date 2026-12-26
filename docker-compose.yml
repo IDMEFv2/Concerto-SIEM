@@ -5,7 +5,7 @@
 # correlation engine, Elasticsearch, Logstash, Kafka,
 # and the Kafka web UI.
 #
-# All services run on the internal "proto" network and are
+# All services run on the internal "kubnet" network and are
 # reachable by name (e.g. "es01", "kafka1"). Host port bindings
 # are all prefixed with 127.0.0.1, so nothing is exposed to the
 # public network. Public access is handled by the optional
@@ -42,7 +42,7 @@ services:
         # Entrypoint script that performs the index creation.
         - ./setup/entrypoint.sh:/entrypoint.sh:ro,Z
       networks:
-        - proto
+        - kubnet
       depends_on:
         # Wait for Logstash and Postgres to be healthy before
         # attempting to create indices.
@@ -94,7 +94,7 @@ services:
         - 127.0.0.1:8000:80
         - 127.0.0.1:8001:81
       networks:
-        - proto
+        - kubnet
       restart: unless-stopped
       depends_on:
         # The GUI can only function once the setup service has
@@ -120,7 +120,7 @@ services:
         # Host-only binding. Useful for debugging with psql.
         - "127.0.0.1:5432:5432"
       networks:
-        - proto
+        - kubnet
       restart: unless-stopped
       healthcheck:
         # pg_isready returns 0 when the server accepts connections.
@@ -142,7 +142,7 @@ services:
         - ./correlator/config.yaml:/opt/elastalert/config.yaml:ro,Z
         - ./correlator/rules:/opt/sigma_rules:ro,Z
       networks:
-        - proto
+        - kubnet
       restart: unless-stopped
       depends_on:
         # Needs the alerts index to exist before it can write to it.
@@ -178,7 +178,7 @@ services:
           soft: -1
           hard: -1
       networks:
-        - proto
+        - kubnet
       healthcheck:
         # Cluster health endpoint, authenticated as elastic.
         test: ["CMD-SHELL", "curl --user elastic:elastic -fs http://localhost:9200/_cluster/health || exit 1"]
@@ -247,7 +247,7 @@ services:
         INDEX_ALERTS: alerts
         INDEX_LOGS: logs
       networks:
-        - proto
+        - kubnet
       healthcheck:
         # Logstash exposes a monitoring API on 9600. A 2xx response
         # means the pipeline is up.
@@ -285,7 +285,7 @@ services:
         JVM_OPTS: "-Xms16M -Xmx48M -Xss180K -XX:-TieredCompilation -XX:+UseStringDeduplication -noverify"
         CMD_ARGS: "--server.port=9201"
       networks:
-        - proto
+        - kubnet
       restart: unless-stopped
       depends_on:
         kafka1:
@@ -324,7 +324,7 @@ services:
         KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
       restart: unless-stopped
       networks:
-        - proto
+        - kubnet
       healthcheck:
         # Opens a TCP connection to the broker port. Succeeds if
         # the socket accepts the connection.
@@ -347,13 +347,13 @@ services:
       volumes:
         - /var/run/docker.sock:/var/run/docker.sock
       networks:
-        - proto
+        - kubnet
 
 # ------------------------------------------------------------
 # Networks
 # ------------------------------------------------------------
 networks:
-  proto:
+  kubnet:
     driver: bridge
 
 # ------------------------------------------------------------
