@@ -49,15 +49,15 @@ The Yaml we provides create these services:
   * GUI
     * 30080: : S4S Prototype web interface
 
-## Access your S4S prototype
+## Access Concerto GUI 
 
 Simply go to `http://<node-ip>:30080`
 
-## Send logs to S4S prototype
+## Send logs to Concerto
 
 Configure your syslogs clients to send logs to `<node-ip>:30514`
 
-## Debug S4S prototype
+## Debug Concerto installation
 
 Try things like:
 * Access logs of your kubernetes pods with `kubectl` [Official documentation](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/)
@@ -134,7 +134,7 @@ http://<node-ip>:30514
 
 ## Add NGINX reverse proxy
 
-To access your S4S prototype outside of your local network, you need a reverse
+To access Concerto GUI outside of your local network, you need a reverse
 proxy. Here is an example of NGINX configuration if your minikube ip is
 192.168.49.2:
 ```

@@ -111,14 +111,14 @@ The following command will list all the :
 ```bash
 make ps
 ```
-The first container (proto_setup_1) should be exited and all other containers up:
-- proto_postgres_1
-- proto_es01_1
-- proto_kafka1_1
-- proto_kafdrop_1
-- proto_gui_1
-- proto_logstash_1
-- proto_correlator_1
+The first container (concerto_setup_1) should be exited and all other containers up:
+- concerto_postgres_1
+- concerto_es01_1
+- concerto_kafka1_1
+- concerto_kafdrop_1
+- concerto_gui_1
+- concerto_logstash_1
+- concerto_correlator_1
 
 # Stop Concerto SIEM
 
@@ -143,7 +143,7 @@ Before connecting to all Concerto views you must fill some alerts and some logs 
 
 ### Manualy send alerts to Concerto with curl
 
-Your prototype is listening on port `4690` for IDMEFv2 alerts. You can use curl command to send IDMEFv2 alerts.
+Concerto is listening on port `4690` for IDMEFv2 alerts. You can use curl command to send IDMEFv2 alerts.
 
 First get some examples on Github IDMEFv2 examples repo so you will have last draft version compatible :
 
@@ -180,11 +180,11 @@ make tests_idmefv2
 ```
 Note: Example IDMEFv2 alerts are in the `tests/example_idmefv2` file.
 
-## Configure your system to send logs to your prototype
+## Configure your system to send logs to Concerto
 
-By default, the prototype listens on `localhost` on port `6514` for logs over TCP (no SSL) and UDP.
+By default, Concerto listens on `localhost` on port `6514` for logs over TCP (no SSL) and UDP.
 
-You can configure your local system to send logs to the prototype. For example, with `rsyslog`:
+You can configure your local system to send logs to Concerto. For example, with `rsyslog`:
   - Edit `/etc/rsyslog.conf`.
   - Add the following line at the end of the file:
     ```
@@ -197,7 +197,7 @@ You can configure your local system to send logs to the prototype. For example, 
 
 ## Generate errors from your NGINX test webserver
 
-A web server is available by default and is already configured to send logs to the prototype.
+A web server is available by default and is already configured to send logs to Concerto.
 The `NGINX` test webserver has the following URLs:
   - `http://localhost` (returns a 200 access code)
   - `http://localhost/test_403` (returns a 403 error)

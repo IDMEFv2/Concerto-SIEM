@@ -1,4 +1,4 @@
-# How this prototype is architectured ?
+# How Concerto is architectured ?
 
 Fully based on podman or docker and compose
 
@@ -18,7 +18,7 @@ During execution, if a container need to store files, the storage of the databas
 
 All logs goes to the local file "logs"
 
-The podman or docker environement's name is "proto"
+The podman or docker environement's name is "concerto"
 
 The todo list is stored in file TOTO.md
 
