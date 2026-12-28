@@ -220,7 +220,8 @@ down: check_bin proxy-down
 # Remove the locally built images of the main stack.
 .PHONY: clean_container
 clean_container: check_bin down
-	sudo $(CONTAINER_BIN) rmi localhost/concerto_setup localhost/concerto_es01 localhost/concerto_logstash localhost/concerto_kafka1 localhost/concerto_kafdrop localhost/concerto_gui localhost/concerto_postgres localhost/concerto_correlator || true
+	#Podman version: 	sudo $(CONTAINER_BIN) rmi localhost/concerto_setup localhost/concerto_es01 localhost/concerto_logstash localhost/concerto_kafka1 localhost/concerto_kafdrop localhost/concerto_gui localhost/concerto_postgres localhost/concerto_correlator || true
+	sudo $(CONTAINER_BIN) rmi concerto-setup concerto-es01 concerto-logstash concerto-kafka1 concerto-kafdrop concerto-gui concerto-postgres concerto-correlator || true
 
 # Full reset: stop the stack, remove images, and delete all
 # persistent data. The next `make up` starts from a clean state.
