@@ -25,30 +25,43 @@
               expand: true
               tabs:
                   - Alerts
-            - name: Phone map
+            - name: Dashboard
               tabs:
-                  - Phone map
+                  - General
 - name: ARCHIVE
   icon: database
   categories:
-      - name: Events
-        sections:
+      - sections:
             - name: Logs
+              expand: true
               tabs:
                   - Logs
                   - Aggregated logs
 - name: ADMIN
   icon: sliders
   categories:
+      - name: Configuration
+        sections:
+            - name: Configuration
+              tabs:
+                  - Scheduling
+            - name: Apps
+              tabs:
+                  - Apps
+      - name: Tools
+        sections:
+            - name: Validator
+              tabs:
+                  - Validator
+            - name: ">InputPluginView.inputplugin>Import IDMEFv2"
+              tabs:
+                  - Import IDMEFv2
       - sections:
             - name: Access control
               expand: true
               tabs:
                   - Users
                   - Groups
-            - name: Configuration
-              tabs:
-                  - Scheduling
             - name: Preferences
               expand: true
               tabs:
@@ -56,8 +69,3 @@
                   - Filters
 - icon: question
   default: true
-  categories:
-      - sections:
-            - name: Apps
-              tabs:
-                  - Apps
